@@ -62,9 +62,11 @@ import {
   Star,
   Clock,
   Flag,
+  TrendingUp,
   Trophy,
 } from "lucide-react";
 import { ReviewAgePill } from "@/lib/review-age";
+import { AdminModerationPanel } from "@/components/insights/AdminModerationPanel";
 
 export const Route = createFileRoute("/admin")({
   head: () => ({
@@ -90,6 +92,7 @@ type SectionKey =
   | "interviews"
   | "advertisers"
   | "votes"
+  | "insights"
   | "settings";
 
 const SECTIONS: { key: SectionKey; label: string; icon: typeof Users }[] = [
@@ -104,6 +107,7 @@ const SECTIONS: { key: SectionKey; label: string; icon: typeof Users }[] = [
   { key: "interviews", label: "Interviews", icon: Mic },
   { key: "advertisers", label: "Advertisers", icon: Megaphone },
   { key: "votes", label: "Votes & Abuse", icon: Flag },
+  { key: "insights", label: "Engagement Insights", icon: TrendingUp },
   { key: "settings", label: "Settings", icon: SettingsIcon },
 ];
 
@@ -239,6 +243,7 @@ function AdminPage() {
       {section === "interviews" && <InterviewsSection />}
       {section === "advertisers" && <AdvertisersSection />}
       {section === "votes" && <VotesSection />}
+      {section === "insights" && <AdminModerationPanel />}
       {section === "settings" && <SettingsSection />}
     </div>
   );

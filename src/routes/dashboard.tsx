@@ -14,7 +14,7 @@ import { MySnippetCard } from "@/components/MySnippetCard";
 import { MyVotesCard } from "@/components/MyVotesCard";
 import { getMyHostSummary } from "@/lib/tickets.functions";
 import { MyTicketsSection } from "@/components/MyTicketsSection";
-
+import { ArtistEngagementDashboard } from "@/components/insights/ArtistEngagementDashboard";
 export const Route = createFileRoute("/dashboard")({
   head: () => ({
     meta: [
@@ -252,6 +252,13 @@ function DashboardInner() {
         <MySnippetCard />
         <MyVotesCard />
 
+
+        {/* Engagement Insights */}
+        {user && (
+          <div className="md:col-span-3">
+            <ArtistEngagementDashboard artistId={user.id} artistName={ME.name} />
+          </div>
+        )}
         {/* My Events */}
         <div className="md:col-span-2 rounded-2xl border border-border bg-card p-6">
           <div className="flex items-center justify-between mb-3">
