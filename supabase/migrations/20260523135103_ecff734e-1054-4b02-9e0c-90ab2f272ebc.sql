@@ -1,0 +1,1 @@
+REVOKE SELECT (payout_handle, preferred_payout_method) ON public.organizer_profiles FROM authenticated;

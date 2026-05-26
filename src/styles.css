@@ -1,0 +1,202 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-gold: var(--gold);
+  --color-gold-foreground: var(--gold-foreground);
+  --color-tropical: var(--tropical);
+  --color-tropical-foreground: var(--tropical-foreground);
+  --font-display: "Playfair Display", "Times New Roman", serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+}
+
+:root {
+  --radius: 1rem;
+
+  /* Lakou Music — Cultural Premium */
+  --background: oklch(0.16 0.003 60);           /* #0D0D0D deep black */
+  --foreground: oklch(0.95 0.012 80);           /* #F5F0E8 warm off-white */
+  --card: oklch(0.20 0.005 60);
+  --card-foreground: oklch(0.95 0.012 80);
+  --popover: oklch(0.18 0.005 60);
+  --popover-foreground: oklch(0.95 0.012 80);
+
+  --primary: oklch(0.74 0.12 68);               /* warmer amber gold */
+  --primary-foreground: oklch(0.14 0.003 60);
+
+  --gold: oklch(0.74 0.12 68);
+  --gold-foreground: oklch(0.14 0.003 60);
+
+  --tropical: oklch(0.32 0.05 155);             /* #1A3A2A deep tropical green */
+  --tropical-foreground: oklch(0.95 0.012 80);
+
+  --secondary: oklch(0.24 0.008 60);
+  --secondary-foreground: oklch(0.95 0.012 80);
+  --muted: oklch(0.22 0.006 60);
+  --muted-foreground: oklch(0.68 0.012 70);
+  --accent: oklch(0.32 0.05 155);
+  --accent-foreground: oklch(0.95 0.012 80);
+  --destructive: oklch(0.6 0.18 25);
+  --destructive-foreground: oklch(0.97 0 0);
+  --border: oklch(0.28 0.008 70);
+  --input: oklch(0.24 0.008 60);
+  --ring: oklch(0.72 0.13 78);
+}
+
+.dark { color-scheme: dark; }
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { color-scheme: dark; }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    position: relative;
+  }
+  /* subtle grain overlay */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.05;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.55 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.015em; font-weight: 700; }
+}
+
+@layer utilities {
+  .text-gold { color: var(--gold); }
+  .border-gold { border-color: var(--gold); }
+  .bg-gold { background-color: var(--gold); }
+  .text-tropical { color: var(--tropical); }
+  .bg-tropical { background-color: var(--tropical); }
+  .border-tropical { border-color: var(--tropical); }
+  .shadow-gold { box-shadow: 0 0 40px -12px oklch(0.72 0.13 78 / 0.45); }
+  .shadow-glow { box-shadow: 0 0 48px -12px oklch(0.72 0.13 78 / 0.4); }
+  .divider-gold {
+    height: 1px;
+    background: linear-gradient(to right, transparent, oklch(0.72 0.13 78 / 0.4), transparent);
+  }
+  .card-hover-gold {
+    position: relative;
+    transition: all 0.3s ease;
+  }
+  .card-hover-gold::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--gold);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    border-radius: 1rem 0 0 1rem;
+  }
+  .card-hover-gold:hover::before { opacity: 1; }
+}
+
+@keyframes hero-shift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(40px, -30px) scale(1.15); }
+}
+@keyframes hero-shift-2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-50px, 40px) scale(1.1); }
+}
+.animate-hero-1 { animation: hero-shift 22s ease-in-out infinite; }
+.animate-hero-2 { animation: hero-shift-2 28s ease-in-out infinite; }
+
+@keyframes candle-flicker {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+.animate-candle-flicker { animation: candle-flicker 3s ease-in-out infinite; }
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes ticker {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+.animate-ticker {
+  animation: ticker 35s linear infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+@keyframes nav-shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(400%); }
+}
+.animate-nav-shimmer {
+  animation: nav-shimmer 4.5s ease-in-out infinite;
+}
+
+@keyframes page-fade {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-page-fade {
+  animation: page-fade 0.4s ease-out;
+}
+
+/* Subtle lift on all interactive buttons & links styled as buttons */
+button:not(:disabled),
+a[class*="rounded-full"],
+a[class*="rounded-md"] {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, background-color 0.2s ease;
+}
+button:not(:disabled):hover,
+a[class*="rounded-full"]:hover,
+a[class*="rounded-md"]:hover {
+  transform: translateY(-2px);
+}
+button:not(:disabled):active,
+a[class*="rounded-full"]:active,
+a[class*="rounded-md"]:active {
+  transform: translateY(0);
+}
+
+/* Mobile: prevent iOS Safari zoom-on-focus by ensuring form controls render at >=16px */
+@media (max-width: 767px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
